@@ -1,9 +1,10 @@
 """Card Factory."""
 
 from .analyzer import analyze_device
+from .device_capabilities import detect_capabilities
 from .device_card import DeviceCard
-from .device_recognizer import recognize_device
 from .models import DeviceInfo
+from .sensor_recognizer import recognize_sensors
 
 
 PRIMARY_DOMAINS = (
@@ -23,6 +24,8 @@ def create_device_card(device: DeviceInfo) -> DeviceCard:
     """Create one internal device card."""
 
     analysis = analyze_device(device)
+
+    capabilities = detect_capabilities(device)
 
     primary = None
 
@@ -47,12 +50,11 @@ def create_device_card(device: DeviceInfo) -> DeviceCard:
             break
 
     #
-    # Collect entities
+    # Remaining entities
     #
 
-    sensors: list[str] = []
-    secondary_entities: list[str] = []
-    entities: list[str] = []
+    secondary_entities = []
+    entities = []
 
     for entity in device.entities:
 
@@ -64,12 +66,11 @@ def create_device_card(device: DeviceInfo) -> DeviceCard:
         if entity.entity_id == primary:
             continue
 
-        if entity.domain in (
+        if entity.domain not in (
             "sensor",
             "binary_sensor",
+            "update",
         ):
-            sensors.append(entity.entity_id)
-        else:
             secondary_entities.append(entity.entity_id)
 
     #
@@ -78,27 +79,27 @@ def create_device_card(device: DeviceInfo) -> DeviceCard:
 
     card = DeviceCard(
         title=device.name,
-        profile=recognize_device(device),
+        capabilities=capabilities,
         primary_entity=primary,
-        entities=entities,
-        sensors=sensors,
         secondary_entities=secondary_entities,
+        sensors=recognize_sensors(device),
+        entities=entities,
     )
 
     #
     # Card type
     #
 
-    if analysis.has_climate:
+    if capabilities.can_climate:
         card.card_type = "thermostat"
 
-    elif analysis.has_camera:
+    elif capabilities.can_camera:
         card.card_type = "camera"
 
-    elif analysis.has_media_player:
+    elif capabilities.can_media:
         card.card_type = "media"
 
-    elif analysis.has_vacuum:
+    elif capabilities.can_vacuum:
         card.card_type = "vacuum"
 
     else:

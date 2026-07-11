@@ -19,10 +19,23 @@ class EntityInfo:
 
     entity_id: str
     domain: str
-    name: str | None
+
+    name: str |None
+
+    unique_id: str | None
+
     device_class: str | None
+
+    state_class: str | None
+
+    unit_of_measurement: str | None
+
+    entity_category: str | None
+
     icon: str | None
+
     hidden: bool
+
     disabled: bool
 
 
@@ -31,10 +44,15 @@ class DeviceInfo:
     """One Home Assistant device."""
 
     id: str
+
     name: str
+
     manufacturer: str | None
+
     model: str | None
+
     area: str | None
+
     entities: list[EntityInfo] = field(default_factory=list)
 
 
@@ -43,6 +61,7 @@ class GroupInfo:
     """One group."""
 
     name: str
+
     devices: list[DeviceInfo] = field(default_factory=list)
 
 

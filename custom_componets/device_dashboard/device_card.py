@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass, field
 
-from .device_profile import DeviceProfile
+from .device_capabilities import DeviceCapabilities
+from .sensor_recognizer import RecognizedSensors
 
 
 @dataclass(slots=True)
@@ -11,7 +12,7 @@ class DeviceCard:
 
     title: str
 
-    profile: DeviceProfile
+    capabilities: DeviceCapabilities
 
     card_type: str = "tile"
 
@@ -19,6 +20,8 @@ class DeviceCard:
 
     secondary_entities: list[str] = field(default_factory=list)
 
-    sensors: list[str] = field(default_factory=list)
+    sensors: RecognizedSensors = field(
+        default_factory=RecognizedSensors
+    )
 
     entities: list[str] = field(default_factory=list)

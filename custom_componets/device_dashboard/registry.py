@@ -38,14 +38,45 @@ async def load_registry(hass) -> list[DeviceInfo]:
             if entity.device_id != device.id:
                 continue
 
+            #
+            # Runtime state
+            #
+
+            state = hass.states.get(entity.entity_id)
+
+            attributes = {}
+
+            if state:
+                attributes = state.attributes
+
             entity_info = EntityInfo(
                 entity_id=entity.entity_id,
                 domain=entity.domain,
                 name=entity.original_name,
-                device_class=str(entity.device_class)
-                if entity.device_class
-                else None,
-                icon=None,
+                unique_id=entity.unique_id,
+                device_class=(
+                    str(attributes.get("device_class"))
+                    if attributes.get("device_class")
+                    else (
+                        str(entity.device_class)
+                        if entity.device_class
+                        else None
+                    )
+                ),
+                state_class=(
+                    str(attributes.get("state_class"))
+                    if attributes.get("state_class")
+                    else None
+                ),
+                unit_of_measurement=attributes.get(
+                    "unit_of_measurement"
+                ),
+                entity_category=(
+                    str(entity.entity_category)
+                    if entity.entity_category
+                    else None
+                ),
+                icon=attributes.get("icon"),
                 hidden=entity.hidden_by is not None,
                 disabled=entity.disabled_by is not None,
             )

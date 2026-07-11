@@ -33,7 +33,7 @@ class DashboardWriter:
                 card = wrapper.data
 
                 #
-                # Primary card
+                # Main card
                 #
 
                 if card.primary_entity:
@@ -78,21 +78,56 @@ class DashboardWriter:
                         )
 
                 #
-                # Remaining entities
+                # Additional entities
                 #
 
-                remaining = (
-                    card.secondary_entities
-                    + card.sensors
-                )
+                extra = []
 
-                if remaining:
+                extra.extend(card.secondary_entities)
+
+                recognized = card.sensors
+
+                if recognized.power:
+                    extra.append(recognized.power)
+
+                if recognized.energy:
+                    extra.append(recognized.energy)
+
+                if recognized.voltage:
+                    extra.append(recognized.voltage)
+
+                if recognized.current:
+                    extra.append(recognized.current)
+
+                if recognized.temperature:
+                    extra.append(recognized.temperature)
+
+                if recognized.humidity:
+                    extra.append(recognized.humidity)
+
+                if recognized.battery:
+                    extra.append(recognized.battery)
+
+                if recognized.signal:
+                    extra.append(recognized.signal)
+
+                if recognized.firmware:
+                    extra.append(recognized.firmware)
+
+                if recognized.update:
+                    extra.append(recognized.update)
+
+                #
+                # Entities card
+                #
+
+                if extra:
 
                     cards.append(
                         {
                             "type": "entities",
                             "title": card.title,
-                            "entities": remaining,
+                            "entities": extra,
                         }
                     )
 
