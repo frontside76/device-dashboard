@@ -2,19 +2,30 @@
 
 import logging
 
+from homeassistant.config_entries import ConfigEntry
+
+from .config import load_dashboard_config
 from .dashboard_builder import DashboardBuilder
 from .dashboard_writer import DashboardWriter
-from .models import DashboardConfig, GroupBy
 
 _LOGGER = logging.getLogger(__name__)
 
 
-async def async_generate_dashboard(hass):
+async def async_generate_dashboard(
+    hass,
+    entry: ConfigEntry | None = None,
+) -> None:
     """Generate dashboard."""
 
-    config = DashboardConfig(
-        group_by=GroupBy.MANUFACTURER,
-    )
+    #
+    # Load configuration
+    #
+
+    config = load_dashboard_config(entry)
+
+    #
+    # Build dashboard
+    #
 
     builder = DashboardBuilder(
         hass,
@@ -23,6 +34,10 @@ async def async_generate_dashboard(hass):
 
     dashboard = await builder.build()
 
+    #
+    # Write dashboard
+    #
+
     writer = DashboardWriter()
 
     await writer.write_yaml(
@@ -30,7 +45,4 @@ async def async_generate_dashboard(hass):
         dashboard,
     )
 
-    _LOGGER.warning(
-        "Dashboard written (%s views)",
-        len(dashboard.views),
-    )
+    _LOGGER.info("Dashboard generated.")

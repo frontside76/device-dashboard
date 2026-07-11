@@ -1,10 +1,10 @@
-"""Models."""
+"""Data models for Device Dashboard."""
 
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 
 
-class GroupBy(str, Enum):
+class GroupBy(StrEnum):
     """Grouping options."""
 
     NONE = "none"
@@ -15,14 +15,15 @@ class GroupBy(str, Enum):
 
 @dataclass(slots=True)
 class EntityInfo:
-    """One entity."""
+    """Information about one entity."""
 
     entity_id: str
+
     domain: str
 
-    name: str |None
+    name: str | None
 
-    unique_id: str | None
+    unique_id: str
 
     device_class: str | None
 
@@ -41,7 +42,7 @@ class EntityInfo:
 
 @dataclass(slots=True)
 class DeviceInfo:
-    """One Home Assistant device."""
+    """Information about one device."""
 
     id: str
 
@@ -58,7 +59,7 @@ class DeviceInfo:
 
 @dataclass(slots=True)
 class GroupInfo:
-    """One group."""
+    """One device group."""
 
     name: str
 
@@ -70,3 +71,11 @@ class DashboardConfig:
     """Dashboard configuration."""
 
     group_by: GroupBy = GroupBy.MANUFACTURER
+
+    layout: str = "sections"
+
+    sort_by: str = "name"
+
+    dashboard_type: str = "storage"
+
+    card_style: str = "auto"
