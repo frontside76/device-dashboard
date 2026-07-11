@@ -1,27 +1,21 @@
 """Dashboard generator."""
 
+from __future__ import annotations
+
 import logging
 
-from homeassistant.config_entries import ConfigEntry
-
-from .config import load_dashboard_config
 from .dashboard_builder import DashboardBuilder
 from .dashboard_writer import DashboardWriter
+from .models import DashboardConfig
 
 _LOGGER = logging.getLogger(__name__)
 
 
 async def async_generate_dashboard(
     hass,
-    entry: ConfigEntry | None = None,
+    config: DashboardConfig,
 ) -> None:
     """Generate dashboard."""
-
-    #
-    # Load configuration
-    #
-
-    config = load_dashboard_config(entry)
 
     #
     # Build dashboard

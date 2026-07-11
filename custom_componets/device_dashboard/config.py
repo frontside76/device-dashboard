@@ -1,6 +1,9 @@
 """Configuration handling."""
 
+from __future__ import annotations
+
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant
 
 from .const import (
     CONF_CARD_STYLE,
@@ -13,6 +16,7 @@ from .const import (
     DEFAULT_GROUP_BY,
     DEFAULT_LAYOUT,
     DEFAULT_SORT_BY,
+    DOMAIN,
 )
 from .models import DashboardConfig, GroupBy
 
@@ -20,13 +24,13 @@ from .models import DashboardConfig, GroupBy
 def load_dashboard_config(
     entry: ConfigEntry | None,
 ) -> DashboardConfig:
-    """Load dashboard configuration."""
+    """Create a DashboardConfig from a ConfigEntry."""
 
     if entry is None:
-
         return DashboardConfig()
 
-    data = entry.data
+    data = dict(entry.data)
+    data.update(entry.options)
 
     return DashboardConfig(
         group_by=GroupBy(
@@ -52,3 +56,20 @@ def load_dashboard_config(
             DEFAULT_CARD_STYLE,
         ),
     )
+
+
+async def async_load_dashboard_config(
+    hass: HomeAssistant,
+    entry: ConfigEntry | None = None,
+) -> DashboardConfig:
+    """Load the active dashboard configuration."""
+
+    if entry is None:
+        entries = hass.config_entries.async_entries(DOMAIN)
+
+        if not entries:
+            return DashboardConfig()
+
+        entry = entries[0]
+
+    return load_dashboard_config(entry)
