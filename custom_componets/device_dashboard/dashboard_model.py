@@ -2,12 +2,7 @@
 
 from dataclasses import dataclass, field
 
-
-@dataclass(slots=True)
-class DashboardCard:
-    """One Lovelace card."""
-
-    data: dict
+from .dashboard_element import DashboardElement
 
 
 @dataclass(slots=True)
@@ -18,7 +13,7 @@ class DashboardView:
     path: str
     icon: str = "mdi:devices"
 
-    cards: list[DashboardCard] = field(default_factory=list)
+    cards: list[DashboardElement] = field(default_factory=list)
 
 
 @dataclass(slots=True)

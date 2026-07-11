@@ -5,6 +5,8 @@ from pathlib import Path
 import yaml
 
 from .dashboard_model import Dashboard
+from .device_card import DeviceCard
+from .heading_card import HeadingCard
 
 OUTPUT_FILE = Path("/config/device_dashboard.yaml")
 
@@ -28,12 +30,36 @@ class DashboardWriter:
 
             cards = []
 
-            for wrapper in view.cards:
-
-                card = wrapper.data
+            for element in view.cards:
 
                 #
-                # Main card
+                # Heading
+                #
+
+                if element.type == "heading":
+
+                    heading: HeadingCard = element.data
+
+                    cards.append(
+                        {
+                            "type": "heading",
+                            "heading": heading.title,
+                        }
+                    )
+
+                    continue
+
+                #
+                # Device
+                #
+
+                if element.type != "device":
+                    continue
+
+                card: DeviceCard = element.data
+
+                #
+                # Primary card
                 #
 
                 if card.primary_entity:
@@ -85,41 +111,37 @@ class DashboardWriter:
 
                 extra.extend(card.secondary_entities)
 
-                recognized = card.sensors
+                sensors = card.sensors
 
-                if recognized.power:
-                    extra.append(recognized.power)
+                if sensors.power:
+                    extra.append(sensors.power)
 
-                if recognized.energy:
-                    extra.append(recognized.energy)
+                if sensors.energy:
+                    extra.append(sensors.energy)
 
-                if recognized.voltage:
-                    extra.append(recognized.voltage)
+                if sensors.voltage:
+                    extra.append(sensors.voltage)
 
-                if recognized.current:
-                    extra.append(recognized.current)
+                if sensors.current:
+                    extra.append(sensors.current)
 
-                if recognized.temperature:
-                    extra.append(recognized.temperature)
+                if sensors.temperature:
+                    extra.append(sensors.temperature)
 
-                if recognized.humidity:
-                    extra.append(recognized.humidity)
+                if sensors.humidity:
+                    extra.append(sensors.humidity)
 
-                if recognized.battery:
-                    extra.append(recognized.battery)
+                if sensors.battery:
+                    extra.append(sensors.battery)
 
-                if recognized.signal:
-                    extra.append(recognized.signal)
+                if sensors.signal:
+                    extra.append(sensors.signal)
 
-                if recognized.firmware:
-                    extra.append(recognized.firmware)
+                if sensors.firmware:
+                    extra.append(sensors.firmware)
 
-                if recognized.update:
-                    extra.append(recognized.update)
-
-                #
-                # Entities card
-                #
+                if sensors.update:
+                    extra.append(sensors.update)
 
                 if extra:
 

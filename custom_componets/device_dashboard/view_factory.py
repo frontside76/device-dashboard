@@ -1,6 +1,6 @@
 """View Factory."""
 
-from .dashboard_model import DashboardCard, DashboardView
+from .dashboard_model import DashboardView
 from .layout import create_cards
 from .models import GroupInfo
 
@@ -13,10 +13,9 @@ def create_view(group: GroupInfo) -> DashboardView:
         path=group.name.lower().replace(" ", "_"),
     )
 
-    for card in create_cards(group.devices):
-        view.cards.append(
-            DashboardCard(card)
-        )
+    view.cards.extend(
+        create_cards(group.devices)
+    )
 
     return view
 

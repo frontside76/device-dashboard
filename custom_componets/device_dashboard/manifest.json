@@ -1,7 +1,7 @@
 {
   "domain": "device_dashboard",
   "name": "Device Dashboard",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "documentation": "https://github.com/frontside76/device-dashboard",
   "issue_tracker": "https://github.com/frontside76/device-dashboard/issues",
   "codeowners": [
@@ -9,6 +9,6 @@
   ],
   "requirements": [],
   "dependencies": [],
-  "config_flow": false,
+  "config_flow": true,
   "iot_class": "local_push"
 }
