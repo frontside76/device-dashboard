@@ -1,0 +1,4 @@
+regenerate:
+  name: Regenerate dashboard
+  description: Regenerate the device dashboard.
+  fields: {}

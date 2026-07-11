@@ -1,0 +1,57 @@
+"""Registry access for Device Dashboard."""
+
+from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
+
+from .models import DeviceInfo, EntityInfo
+
+
+async def load_registry(hass) -> list[DeviceInfo]:
+    """Load all devices."""
+
+    device_registry = dr.async_get(hass)
+    entity_registry = er.async_get(hass)
+    area_registry = ar.async_get(hass)
+
+    devices: list[DeviceInfo] = []
+
+    for device in device_registry.devices.values():
+
+        area_name = None
+
+        if device.area_id:
+            area = area_registry.async_get_area(device.area_id)
+            if area:
+                area_name = area.name
+
+        device_info = DeviceInfo(
+            id=device.id,
+            name=device.name_by_user or device.name or "Unknown Device",
+            manufacturer=device.manufacturer,
+            model=device.model,
+            area=area_name,
+        )
+
+        for entity in entity_registry.entities.values():
+
+            if entity.device_id != device.id:
+                continue
+
+            entity_info = EntityInfo(
+                entity_id=entity.entity_id,
+                domain=entity.domain,
+                name=entity.original_name,
+                device_class=str(entity.device_class)
+                if entity.device_class
+                else None,
+                icon=None,
+                hidden=entity.hidden_by is not None,
+                disabled=entity.disabled_by is not None,
+            )
+
+            device_info.entities.append(entity_info)
+
+        devices.append(device_info)
+
+    return devices
