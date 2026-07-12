@@ -89,10 +89,7 @@ def create_cards(
         # Devices
         #
 
-        for device in sorted(
-            domains[domain],
-            key=lambda d: d.name.lower(),
-        ):
+        for device in domains[domain]:
 
             elements.append(
                 DashboardElement(
