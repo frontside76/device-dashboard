@@ -4,6 +4,8 @@ DOMAIN = "device_dashboard"
 
 DEFAULT_NAME = "Device Dashboard"
 
+DASHBOARD_URL_PATH = "device-dashboard"
+
 DEFAULT_GROUP_BY = "manufacturer"
 
 DEFAULT_LAYOUT = "sections"

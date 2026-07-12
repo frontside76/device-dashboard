@@ -4,6 +4,20 @@ from pathlib import Path
 
 import yaml
 
+from homeassistant.components import frontend
+from homeassistant.components.frontend import async_panel_exists
+from homeassistant.components.lovelace import dashboard as lovelace_dashboard
+from homeassistant.components.lovelace.const import (
+    CONF_ICON,
+    CONF_REQUIRE_ADMIN,
+    CONF_SHOW_IN_SIDEBAR,
+    CONF_TITLE,
+    CONF_URL_PATH,
+    LOVELACE_DATA,
+    MODE_STORAGE,
+)
+
+from .const import DASHBOARD_URL_PATH, DEFAULT_NAME
 from .dashboard_model import Dashboard
 from .device_card import DeviceCard
 from .heading_card import HeadingCard
@@ -14,11 +28,12 @@ OUTPUT_FILE = Path("/config/device_dashboard.yaml")
 class DashboardWriter:
     """Dashboard writer."""
 
-    async def write_yaml(
+    async def write_dashboard(
         self,
         hass,
         dashboard: Dashboard,
         layout: str,
+        dashboard_type: str,
     ) -> None:
         """Write dashboard."""
 
@@ -206,6 +221,14 @@ class DashboardWriter:
 
             data["views"].append(view_data)
 
+        if dashboard_type == "storage":
+            await self._write_storage_dashboard(
+                hass,
+                data,
+            )
+
+            return
+
         yaml_text = yaml.safe_dump(
             data,
             allow_unicode=True,
@@ -216,4 +239,70 @@ class DashboardWriter:
             OUTPUT_FILE.write_text,
             yaml_text,
             "utf-8",
+        )
+
+    async def _write_storage_dashboard(
+        self,
+        hass,
+        data,
+    ) -> None:
+        """Create or update the managed storage dashboard."""
+
+        dashboards = lovelace_dashboard.DashboardsCollection(hass)
+
+        await dashboards.async_load()
+
+        dashboard_item = next(
+            (
+                item
+                for item in dashboards.async_items()
+                if item[CONF_URL_PATH] == DASHBOARD_URL_PATH
+            ),
+            None,
+        )
+
+        if dashboard_item is None:
+            dashboard_item = await dashboards.async_create_item(
+                {
+                    CONF_TITLE: DEFAULT_NAME,
+                    CONF_ICON: "mdi:devices",
+                    CONF_SHOW_IN_SIDEBAR: True,
+                    CONF_REQUIRE_ADMIN: False,
+                    CONF_URL_PATH: DASHBOARD_URL_PATH,
+                }
+            )
+
+        lovelace_data = hass.data[LOVELACE_DATA]
+
+        storage_dashboard = lovelace_data.dashboards.get(
+            DASHBOARD_URL_PATH
+        )
+
+        if storage_dashboard is None:
+            storage_dashboard = lovelace_dashboard.LovelaceStorage(
+                hass,
+                dashboard_item,
+            )
+
+            lovelace_data.dashboards[DASHBOARD_URL_PATH] = (
+                storage_dashboard
+            )
+
+        await storage_dashboard.async_save(data)
+
+        frontend.async_register_built_in_panel(
+            hass,
+            "lovelace",
+            frontend_url_path=DASHBOARD_URL_PATH,
+            require_admin=False,
+            show_in_sidebar=True,
+            sidebar_title=DEFAULT_NAME,
+            sidebar_icon="mdi:devices",
+            config={
+                "mode": MODE_STORAGE,
+            },
+            update=async_panel_exists(
+                hass,
+                DASHBOARD_URL_PATH,
+            ),
         )
