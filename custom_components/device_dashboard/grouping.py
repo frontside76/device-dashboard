@@ -5,11 +5,39 @@ from collections import defaultdict
 from .models import DeviceInfo, GroupBy, GroupInfo
 
 
+def _device_sort_key(
+    device: DeviceInfo,
+    sort_by: str,
+) -> tuple[str, str]:
+    """Return the configured sort key for one device."""
+
+    if sort_by == "domain":
+        domain = next(
+            (
+                entity.domain
+                for entity in device.entities
+                if not entity.disabled
+            ),
+            "",
+        )
+
+        return (
+            domain,
+            device.name.lower(),
+        )
+
+    return (
+        device.name.lower(),
+        "",
+    )
+
+
 def group_devices(
     devices: list[DeviceInfo],
     group_by: GroupBy,
+    sort_by: str,
 ) -> list[GroupInfo]:
-    """Group devices."""
+    """Group and sort devices."""
 
     grouped: dict[str, list[DeviceInfo]] = defaultdict(list)
 
@@ -43,7 +71,10 @@ def group_devices(
                 name=name,
                 devices=sorted(
                     grouped[name],
-                    key=lambda d: d.name.lower(),
+                    key=lambda device: _device_sort_key(
+                        device,
+                        sort_by,
+                    ),
                 ),
             )
         )

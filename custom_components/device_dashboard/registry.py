@@ -4,10 +4,13 @@ from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from .models import DeviceInfo, EntityInfo
+from .models import DashboardConfig, DeviceInfo, EntityInfo
 
 
-async def load_registry(hass) -> list[DeviceInfo]:
+async def load_registry(
+    hass,
+    config: DashboardConfig,
+) -> list[DeviceInfo]:
     """Load all devices."""
 
     device_registry = dr.async_get(hass)
@@ -36,6 +39,18 @@ async def load_registry(hass) -> list[DeviceInfo]:
         for entity in entity_registry.entities.values():
 
             if entity.device_id != device.id:
+                continue
+
+            if (
+                entity.hidden_by is not None
+                and not config.include_hidden
+            ):
+                continue
+
+            if (
+                entity.domain == "update"
+                and not config.include_updates
+            ):
                 continue
 
             #
@@ -83,6 +98,7 @@ async def load_registry(hass) -> list[DeviceInfo]:
 
             device_info.entities.append(entity_info)
 
-        devices.append(device_info)
+        if device_info.entities:
+            devices.append(device_info)
 
     return devices

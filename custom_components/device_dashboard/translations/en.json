@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Device Dashboard",
+        "description": "Configure the dashboard.",
+        "data": {
+          "group_by": "Group devices by",
+          "sort_by": "Sort devices by",
+          "layout": "Dashboard layout",
+          "dashboard_type": "Dashboard type",
+          "card_style": "Card style",
+          "include_hidden": "Include hidden entities",
+          "include_updates": "Include updates"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Device Dashboard",
+        "description": "Configure the dashboard.",
+        "data": {
+          "group_by": "Group devices by",
+          "sort_by": "Sort devices by",
+          "layout": "Dashboard layout",
+          "dashboard_type": "Dashboard type",
+          "card_style": "Card style",
+          "include_hidden": "Include hidden entities",
+          "include_updates": "Include updates"
+        }
+      }
+    }
+  }
+}

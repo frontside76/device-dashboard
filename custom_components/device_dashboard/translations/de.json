@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Geräte-Dashboard",
+        "description": "Dashboard konfigurieren.",
+        "data": {
+          "group_by": "Geräte gruppieren nach",
+          "sort_by": "Geräte sortieren nach",
+          "layout": "Dashboard-Layout",
+          "dashboard_type": "Dashboard-Typ",
+          "card_style": "Kartenstil",
+          "include_hidden": "Versteckte Entities einschließen",
+          "include_updates": "Updates einschließen"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Geräte-Dashboard",
+        "description": "Dashboard konfigurieren.",
+        "data": {
+          "group_by": "Geräte gruppieren nach",
+          "sort_by": "Geräte sortieren nach",
+          "layout": "Dashboard-Layout",
+          "dashboard_type": "Dashboard-Typ",
+          "card_style": "Kartenstil",
+          "include_hidden": "Versteckte Entities einschließen",
+          "include_updates": "Updates einschließen"
+        }
+      }
+    }
+  }
+}

@@ -23,11 +23,13 @@ class DashboardBuilder:
 
         devices = await load_registry(
             self._hass,
+            self._config,
         )
 
         groups = group_devices(
             devices,
             self._config.group_by,
+            self._config.sort_by,
         )
 
         dashboard = Dashboard(
@@ -35,7 +37,10 @@ class DashboardBuilder:
         )
 
         dashboard.views.extend(
-            create_views(groups)
+            create_views(
+                groups,
+                self._config.card_style,
+            )
         )
 
         return dashboard

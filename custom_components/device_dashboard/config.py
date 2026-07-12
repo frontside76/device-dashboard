@@ -9,11 +9,15 @@ from .const import (
     CONF_CARD_STYLE,
     CONF_DASHBOARD_TYPE,
     CONF_GROUP_BY,
+    CONF_INCLUDE_HIDDEN,
+    CONF_INCLUDE_UPDATES,
     CONF_LAYOUT,
     CONF_SORT_BY,
     DEFAULT_CARD_STYLE,
     DEFAULT_DASHBOARD_TYPE,
     DEFAULT_GROUP_BY,
+    DEFAULT_INCLUDE_HIDDEN,
+    DEFAULT_INCLUDE_UPDATES,
     DEFAULT_LAYOUT,
     DEFAULT_SORT_BY,
     DOMAIN,
@@ -54,6 +58,14 @@ def load_dashboard_config(
         card_style=data.get(
             CONF_CARD_STYLE,
             DEFAULT_CARD_STYLE,
+        ),
+        include_hidden=data.get(
+            CONF_INCLUDE_HIDDEN,
+            DEFAULT_INCLUDE_HIDDEN,
+        ),
+        include_updates=data.get(
+            CONF_INCLUDE_UPDATES,
+            DEFAULT_INCLUDE_UPDATES,
         ),
     )
 

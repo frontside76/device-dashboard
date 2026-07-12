@@ -79,3 +79,7 @@ class DashboardConfig:
     dashboard_type: str = "storage"
 
     card_style: str = "auto"
+
+    include_hidden: bool = True
+
+    include_updates: bool = True
