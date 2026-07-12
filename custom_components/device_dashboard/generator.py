@@ -37,6 +37,7 @@ async def async_generate_dashboard(
     await writer.write_yaml(
         hass,
         dashboard,
+        config.layout,
     )
 
     _LOGGER.info("Dashboard generated.")

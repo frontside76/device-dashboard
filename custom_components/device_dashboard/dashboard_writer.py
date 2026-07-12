@@ -18,6 +18,7 @@ class DashboardWriter:
         self,
         hass,
         dashboard: Dashboard,
+        layout: str,
     ) -> None:
         """Write dashboard."""
 
@@ -29,6 +30,8 @@ class DashboardWriter:
         for view in dashboard.views:
 
             cards = []
+            sections = []
+            current_cards = cards
 
             for element in view.cards:
 
@@ -40,12 +43,21 @@ class DashboardWriter:
 
                     heading: HeadingCard = element.data
 
-                    cards.append(
-                        {
-                            "type": "heading",
-                            "heading": heading.title,
-                        }
-                    )
+                    heading_card = {
+                        "type": "heading",
+                        "heading": heading.title,
+                    }
+
+                    if layout == "sections":
+                        current_cards = []
+                        sections.append(
+                            {
+                                "type": "grid",
+                                "cards": current_cards,
+                            }
+                        )
+
+                    current_cards.append(heading_card)
 
                     continue
 
@@ -60,7 +72,7 @@ class DashboardWriter:
 
                 if card.card_type == "entities":
 
-                    cards.append(
+                    current_cards.append(
                         {
                             "type": "entities",
                             "title": card.title,
@@ -78,7 +90,7 @@ class DashboardWriter:
 
                     if card.card_type == "thermostat":
 
-                        cards.append(
+                        current_cards.append(
                             {
                                 "type": "thermostat",
                                 "entity": card.primary_entity,
@@ -87,7 +99,7 @@ class DashboardWriter:
 
                     elif card.card_type == "camera":
 
-                        cards.append(
+                        current_cards.append(
                             {
                                 "type": "picture-entity",
                                 "entity": card.primary_entity,
@@ -98,7 +110,7 @@ class DashboardWriter:
 
                     elif card.card_type == "media":
 
-                        cards.append(
+                        current_cards.append(
                             {
                                 "type": "media-control",
                                 "entity": card.primary_entity,
@@ -107,7 +119,7 @@ class DashboardWriter:
 
                     else:
 
-                        cards.append(
+                        current_cards.append(
                             {
                                 "type": "tile",
                                 "entity": card.primary_entity,
@@ -157,7 +169,7 @@ class DashboardWriter:
 
                 if extra:
 
-                    cards.append(
+                    current_cards.append(
                         {
                             "type": "entities",
                             "title": card.title,
@@ -167,7 +179,7 @@ class DashboardWriter:
 
                 elif not card.primary_entity:
 
-                    cards.append(
+                    current_cards.append(
                         {
                             "type": "entities",
                             "title": card.title,
@@ -175,14 +187,21 @@ class DashboardWriter:
                         }
                     )
 
-            data["views"].append(
-                {
-                    "title": view.title,
-                    "path": view.path,
-                    "icon": view.icon,
-                    "cards": cards,
-                }
-            )
+            view_data = {
+                "title": view.title,
+                "path": view.path,
+                "icon": view.icon,
+            }
+
+            if layout == "sections":
+                view_data["type"] = "sections"
+                view_data["sections"] = sections
+
+            else:
+                view_data["type"] = "masonry"
+                view_data["cards"] = cards
+
+            data["views"].append(view_data)
 
         yaml_text = yaml.safe_dump(
             data,
