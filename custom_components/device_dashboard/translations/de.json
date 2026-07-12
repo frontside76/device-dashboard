@@ -10,6 +10,7 @@
           "layout": "Dashboard-Layout",
           "dashboard_type": "Dashboard-Typ",
           "card_style": "Kartenstil",
+          "include_hidden": "Versteckte Entities einschließen",
           "include_updates": "Updates einschließen"
         }
       }
@@ -26,6 +27,7 @@
           "layout": "Dashboard-Layout",
           "dashboard_type": "Dashboard-Typ",
           "card_style": "Kartenstil",
+          "include_hidden": "Versteckte Entities einschließen",
           "include_updates": "Updates einschließen"
         }
       }

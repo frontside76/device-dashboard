@@ -42,6 +42,12 @@ async def load_registry(
                 continue
 
             if (
+                entity.hidden_by is not None
+                and not config.include_hidden
+            ):
+                continue
+
+            if (
                 entity.domain == "update"
                 and not config.include_updates
             ):
