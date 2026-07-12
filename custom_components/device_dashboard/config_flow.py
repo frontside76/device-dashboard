@@ -10,11 +10,13 @@ from .const import (
     CONF_CARD_STYLE,
     CONF_DASHBOARD_TYPE,
     CONF_GROUP_BY,
+    CONF_INCLUDE_UPDATES,
     CONF_LAYOUT,
     CONF_SORT_BY,
     DEFAULT_CARD_STYLE,
     DEFAULT_DASHBOARD_TYPE,
     DEFAULT_GROUP_BY,
+    DEFAULT_INCLUDE_UPDATES,
     DEFAULT_LAYOUT,
     DEFAULT_NAME,
     DEFAULT_SORT_BY,
@@ -81,6 +83,13 @@ def build_schema(defaults: dict) -> vol.Schema:
                     "entities",
                 ]
             ),
+            vol.Optional(
+                CONF_INCLUDE_UPDATES,
+                default=defaults.get(
+                    CONF_INCLUDE_UPDATES,
+                    DEFAULT_INCLUDE_UPDATES,
+                ),
+            ): bool,
         }
     )
 

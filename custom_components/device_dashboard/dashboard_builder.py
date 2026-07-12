@@ -23,6 +23,7 @@ class DashboardBuilder:
 
         devices = await load_registry(
             self._hass,
+            self._config,
         )
 
         groups = group_devices(

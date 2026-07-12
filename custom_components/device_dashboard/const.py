@@ -16,6 +16,8 @@ DEFAULT_SORT_BY = "name"
 
 DEFAULT_CARD_STYLE = "auto"
 
+DEFAULT_INCLUDE_UPDATES = True
+
 CONF_GROUP_BY = "group_by"
 CONF_LAYOUT = "layout"
 CONF_SORT_BY = "sort_by"
