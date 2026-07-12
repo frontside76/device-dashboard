@@ -8,15 +8,15 @@ from .sensor_recognizer import recognize_sensors
 
 
 PRIMARY_DOMAINS = (
-    "light",
-    "switch",
-    "cover",
     "climate",
     "camera",
     "media_player",
     "vacuum",
+    "cover",
+    "light",
     "fan",
     "lock",
+    "switch",
 )
 
 
