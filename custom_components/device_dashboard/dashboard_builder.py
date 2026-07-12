@@ -28,6 +28,7 @@ class DashboardBuilder:
         groups = group_devices(
             devices,
             self._config.group_by,
+            self._config.sort_by,
         )
 
         dashboard = Dashboard(
