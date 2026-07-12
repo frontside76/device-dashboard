@@ -72,13 +72,14 @@ class DashboardWriter:
 
                 if card.card_type == "entities":
 
-                    current_cards.append(
-                        {
-                            "type": "entities",
-                            "title": card.title,
-                            "entities": card.entities,
-                        }
-                    )
+                    if card.entities:
+                        current_cards.append(
+                            {
+                                "type": "entities",
+                                "title": card.title,
+                                "entities": card.entities,
+                            }
+                        )
 
                     continue
 
@@ -167,6 +168,8 @@ class DashboardWriter:
                 if sensors.update:
                     extra.append(sensors.update)
 
+                extra = list(dict.fromkeys(extra))
+
                 if extra:
 
                     current_cards.append(
@@ -177,7 +180,7 @@ class DashboardWriter:
                         }
                     )
 
-                elif not card.primary_entity:
+                elif not card.primary_entity and card.entities:
 
                     current_cards.append(
                         {
