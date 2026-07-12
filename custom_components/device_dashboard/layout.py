@@ -45,6 +45,7 @@ DOMAIN_NAMES = {
 
 def create_cards(
     devices: list[DeviceInfo],
+    card_style: str,
 ) -> list[DashboardElement]:
     """Create dashboard elements."""
 
@@ -96,7 +97,10 @@ def create_cards(
             elements.append(
                 DashboardElement(
                     type="device",
-                    data=create_device_card(device),
+                    data=create_device_card(
+                        device,
+                        card_style,
+                    ),
                 )
             )
 

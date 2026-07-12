@@ -20,7 +20,10 @@ PRIMARY_DOMAINS = (
 )
 
 
-def create_device_card(device: DeviceInfo) -> DeviceCard:
+def create_device_card(
+    device: DeviceInfo,
+    card_style: str,
+) -> DeviceCard:
     """Create one internal device card."""
 
     analysis = analyze_device(device)
@@ -90,7 +93,13 @@ def create_device_card(device: DeviceInfo) -> DeviceCard:
     # Card type
     #
 
-    if capabilities.can_climate:
+    if card_style == "entities":
+        card.card_type = "entities"
+
+    elif card_style == "tile":
+        card.card_type = "tile"
+
+    elif capabilities.can_climate:
         card.card_type = "thermostat"
 
     elif capabilities.can_camera:

@@ -58,6 +58,18 @@ class DashboardWriter:
 
                 card: DeviceCard = element.data
 
+                if card.card_type == "entities":
+
+                    cards.append(
+                        {
+                            "type": "entities",
+                            "title": card.title,
+                            "entities": card.entities,
+                        }
+                    )
+
+                    continue
+
                 #
                 # Primary card
                 #

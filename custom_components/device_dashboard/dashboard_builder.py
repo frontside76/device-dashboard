@@ -36,7 +36,10 @@ class DashboardBuilder:
         )
 
         dashboard.views.extend(
-            create_views(groups)
+            create_views(
+                groups,
+                self._config.card_style,
+            )
         )
 
         return dashboard
